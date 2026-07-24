@@ -1,0 +1,11 @@
+﻿__pycache__/
+*.pyc
+.DS_Store
+*.cache
+datasets_yolo/images/
+datasets_yolo/labels/
+yolo11s.pt
+yolo26n.pt
+*.pt.bak
+runs/
+wandb/

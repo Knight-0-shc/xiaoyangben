@@ -1,0 +1,32 @@
+# YOLO11 基线训练配置（可按硬件调整）
+model: yolo11s.pt          # 推荐：yolo11n/s 调试，yolo11m/l 冲分
+data: configs/dataset.yaml
+epochs: 5                  # 快速跑通；正式训练建议 100~150
+imgsz: 640
+batch: 8                   # RTX 4060 Laptop 建议 4~8；3090 可开 16
+device: 0
+workers: 0                 # Windows 下多进程 DataLoader 易卡死，默认 0
+patience: 20
+optimizer: AdamW
+lr0: 0.001
+lrf: 0.01
+weight_decay: 0.0005
+warmup_epochs: 1
+close_mosaic: 2
+hsv_h: 0.015
+hsv_s: 0.7
+hsv_v: 0.4
+degrees: 10.0
+translate: 0.1
+scale: 0.5
+fliplr: 0.5
+flipud: 0.0
+mosaic: 0.5
+mixup: 0.05
+copy_paste: 0.1            # 有助于稀有类扩增
+project: outputs/runs
+name: yolo11s_baseline
+exist_ok: true
+save: true
+plots: true
+seed: 42
